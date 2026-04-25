@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ClassNotes Pro v3.1 - Enterprise-Grade Academic Note Management Solution">
+  <title>ClassNotes Pro v3.1 - Managed Notes</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/xp-theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- KaTeX (LaTeX rendering) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- markdown-it (Markdown rendering) -->
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+</head>
+<body>
+  <!-- SVG Icon Sprites (hidden) -->
+  <div id="cp-icon-sprites" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <!-- App icon (notebook) -->
+      <symbol id="icon-app" viewBox="0 0 16 16">
+        <rect x="3" y="1" width="10" height="14" rx="1" fill="#4488CC" stroke="#003366" stroke-width="0.8"/>
+        <rect x="5" y="3" width="6" height="1" fill="#FFFFFF" opacity="0.8"/>
+        <rect x="5" y="5" width="6" height="1" fill="#FFFFFF" opacity="0.6"/>
+        <rect x="5" y="7" width="4" height="1" fill="#FFFFFF" opacity="0.4"/>
+        <rect x="2" y="2" width="1.5" height="12" rx="0.5" fill="#CC9933"/>
+        <circle cx="2.7" cy="4" r="0.5" fill="#886622"/>
+        <circle cx="2.7" cy="7" r="0.5" fill="#886622"/>
+        <circle cx="2.7" cy="10" r="0.5" fill="#886622"/>
+      </symbol>
+      <symbol id="icon-new-doc" viewBox="0 0 24 24">
+        <path d="M6 2h8l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z" fill="#FFFFFF" stroke="#666666" stroke-width="1.2"/>
+        <path d="M14 2v5h5" fill="#E8E5D8" stroke="#666666" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M9 13h6M12 10v6" stroke="#22AA22" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-new-class" viewBox="0 0 24 24">
+        <path d="M2 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" fill="#E8C94A" stroke="#AA8800" stroke-width="1"/>
+        <path d="M2 8h20v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8z" fill="#F4D862" stroke="#AA8800" stroke-width="0.8"/>
+        <path d="M10 13h4M12 11v4" stroke="#22AA22" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-save" viewBox="0 0 24 24">
+        <rect x="3" y="2" width="18" height="20" rx="1" fill="#4477BB" stroke="#335599" stroke-width="1"/>
+        <rect x="6" y="2" width="10" height="7" rx="0.5" fill="#CCDDEE" stroke="#335599" stroke-width="0.5"/>
+        <rect x="12" y="3" width="3" height="5" fill="#4477BB"/>
+        <rect x="6" y="13" width="12" height="8" rx="0.5" fill="#FFFFFF"/>
+        <rect x="8" y="15" width="8" height="1" fill="#CCCCCC"/>
+        <rect x="8" y="17" width="6" height="1" fill="#CCCCCC"/>
+      </symbol>
+      <symbol id="icon-delete" viewBox="0 0 24 24">
+        <path d="M8 4V3a1 1 0 011-1h6a1 1 0 011 1v1" stroke="#CC0000" stroke-width="1" fill="none"/>
+        <rect x="5" y="4" width="14" height="2" rx="0.5" fill="#CC4444" stroke="#990000" stroke-width="0.5"/>
+        <path d="M6 6l1 14a1 1 0 001 1h8a1 1 0 001-1l1-14" fill="#DDAAAA" stroke="#990000" stroke-width="0.8"/>
+        <path d="M10 9v8M14 9v8" stroke="#990000" stroke-width="0.8"/>
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="M16 3l5 5-12 12H4v-5L16 3z" fill="#FFFFCC" stroke="#886600" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M14 5l5 5" stroke="#886600" stroke-width="1"/>
+        <path d="M4 20l2-6 5 5-7 1z" fill="#F4D862" stroke="#886600" stroke-width="0.5"/>
+      </symbol>
+      <symbol id="icon-preview" viewBox="0 0 24 24">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="#E0E8F0" stroke="#446688" stroke-width="1.2"/>
+        <circle cx="12" cy="12" r="4" fill="#4488CC" stroke="#335599" stroke-width="0.8"/>
+        <circle cx="12" cy="12" r="1.5" fill="#001133"/>
+        <circle cx="10.5" cy="10.5" r="0.8" fill="#FFFFFF" opacity="0.6"/>
+      </symbol>
+      <symbol id="icon-folder-open" viewBox="0 0 16 16">
+        <path d="M1 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V6H3L1 12.5V4z" fill="#E8C94A" stroke="#AA8800" stroke-width="0.6"/>
+        <path d="M2 6h12l-2 8H1L2 6z" fill="#F4D862" stroke="#AA8800" stroke-width="0.6"/>
+      </symbol>
+      <symbol id="icon-folder-closed" viewBox="0 0 16 16">
+        <path d="M1 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1v7.5a1 1 0 01-1 1H2a1 1 0 01-1-1V4z" fill="#E8C94A" stroke="#AA8800" stroke-width="0.6"/>
+        <path d="M1 5.5h13" stroke="#D4B030" stroke-width="0.5"/>
+      </symbol>
+      <symbol id="icon-document" viewBox="0 0 16 16">
+        <path d="M3 1h7l3 3v10a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z" fill="#FFFFFF" stroke="#7F9DB9" stroke-width="0.8"/>
+        <path d="M10 1v3h3" fill="#E8E5D8" stroke="#7F9DB9" stroke-width="0.8" stroke-linejoin="round"/>
+        <rect x="4" y="6" width="6" height="0.8" fill="#CCCCCC"/>
+        <rect x="4" y="8" width="7" height="0.8" fill="#CCCCCC"/>
+        <rect x="4" y="10" width="5" height="0.8" fill="#CCCCCC"/>
+      </symbol>
+      <symbol id="icon-summary" viewBox="0 0 16 16">
+        <path d="M3 1h7l3 3v10a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z" fill="#FFFFF0" stroke="#AA8800" stroke-width="0.8"/>
+        <path d="M10 1v3h3" fill="#FFF8DC" stroke="#AA8800" stroke-width="0.8" stroke-linejoin="round"/>
+        <rect x="4" y="6" width="6" height="0.8" fill="#DDAA44"/>
+        <rect x="4" y="8" width="7" height="0.8" fill="#DDAA44"/>
+        <rect x="4" y="10" width="5" height="0.8" fill="#DDAA44"/>
+        <path d="M5 12l1.5 1.5 3-3" stroke="#22AA22" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-question" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="#4488CC" stroke="#335599" stroke-width="1"/>
+        <text x="12" y="16" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="Tahoma, sans-serif">?</text>
+      </symbol>
+      <symbol id="icon-question-sm" viewBox="0 0 16 16">
+        <circle cx="8" cy="8" r="6.5" fill="#4488CC" stroke="#335599" stroke-width="0.8"/>
+        <text x="8" y="11.5" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold" font-family="Tahoma, sans-serif">?</text>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 16 16">
+        <circle cx="8" cy="8" r="6.5" fill="#44AA44" stroke="#228822" stroke-width="0.8"/>
+        <path d="M5 8l2 2.5 4-5" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="6" fill="#FFFFFF" stroke="#666666" stroke-width="0.8"/>
+        <rect x="3" y="8" width="18" height="9" rx="1" fill="#ECE9D8" stroke="#666666" stroke-width="0.8"/>
+        <rect x="6" y="14" width="12" height="8" fill="#FFFFFF" stroke="#666666" stroke-width="0.8"/>
+        <rect x="8" y="16" width="8" height="1" fill="#CCCCCC"/>
+        <rect x="8" y="18" width="6" height="1" fill="#CCCCCC"/>
+        <circle cx="17" cy="11" r="0.8" fill="#44AA44"/>
+      </symbol>
+      <symbol id="icon-warning" viewBox="0 0 24 24">
+        <path d="M12 3L2 20h20L12 3z" fill="#FFCC00" stroke="#AA8800" stroke-width="1" stroke-linejoin="round"/>
+        <text x="12" y="18" text-anchor="middle" fill="#000000" font-size="12" font-weight="bold" font-family="Tahoma, sans-serif">!</text>
+      </symbol>
+      <symbol id="icon-repository" viewBox="0 0 16 16">
+        <rect x="1" y="2" width="14" height="12" rx="1" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+        <path d="M6 2v12" stroke="#FFFFFF" stroke-width="0.8"/>
+        <rect x="8" y="5" width="5" height="1" fill="#FFFFFF" opacity="0.6"/>
+        <rect x="8" y="8" width="4" height="1" fill="#FFFFFF" opacity="0.6"/>
+      </symbol>
+      <symbol id="icon-clipboard" viewBox="0 0 16 16">
+        <rect x="3" y="3" width="10" height="12" rx="1" fill="#F5F3EB" stroke="#7F9DB9" stroke-width="0.8"/>
+        <rect x="5" y="1" width="6" height="3" rx="1" fill="#D4D0C8" stroke="#7F9DB9" stroke-width="0.6"/>
+        <rect x="5" y="6" width="6" height="0.8" fill="#ACA899"/>
+        <rect x="5" y="8" width="5" height="0.8" fill="#ACA899"/>
+        <rect x="5" y="10" width="6" height="0.8" fill="#ACA899"/>
+        <rect x="5" y="12" width="3" height="0.8" fill="#ACA899"/>
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="#4488CC" stroke="#335599" stroke-width="1"/>
+        <text x="12" y="10" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold" font-family="serif">i</text>
+        <rect x="11" y="12" width="2" height="5" rx="0.5" fill="#FFFFFF"/>
+      </symbol>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       APP SHELL
+       ============================================================ -->
+  <div id="cp-app">
+
+    <!-- Title Bar -->
+    <div id="cp-titlebar">
+      <svg id="cp-titlebar__icon"><use href="#icon-app"/></svg>
+      <span id="cp-titlebar__text">ClassNotes Pro v3.1 - Managed Notes</span>
+      <div id="cp-titlebar__controls">
+        <button class="cp-titlebar-btn cp-titlebar-btn--minimize" title="Minimize">_</button>
+        <button class="cp-titlebar-btn cp-titlebar-btn--maximize" title="Maximize">□</button>
+        <button class="cp-titlebar-btn cp-titlebar-btn--close" title="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Menu Bar -->
+    <div id="cp-menubar">
+      <div class="cp-menu-item" id="cp-menu-file" data-menu="file">File
+        <div class="cp-dropdown" id="cp-dropdown-file">
+          <div class="cp-dropdown__item" id="cp-menu-file-new-class" data-action="new-class">
+            New Class<span class="cp-dropdown__shortcut">Ctrl+Shift+N</span>
+          </div>
+          <div class="cp-dropdown__item" id="cp-menu-file-new-note" data-action="new-note">
+            New Note<span class="cp-dropdown__shortcut">Ctrl+N</span>
+          </div>
+          <div class="cp-dropdown__separator"></div>
+          <div class="cp-dropdown__item" id="cp-menu-file-save" data-action="save">
+            Save<span class="cp-dropdown__shortcut">Ctrl+S</span>
+          </div>
+          <div class="cp-dropdown__separator"></div>
+          <div class="cp-dropdown__item" id="cp-menu-file-export" data-action="export">
+            Export All Data...
+          </div>
+          <div class="cp-dropdown__item" id="cp-menu-file-import" data-action="import">
+            Import Data...
+          </div>
+        </div>
+      </div>
+      <div class="cp-menu-item" id="cp-menu-edit" data-menu="edit">Edit
+        <div class="cp-dropdown" id="cp-dropdown-edit">
+          <div class="cp-dropdown__item cp-dropdown__item--disabled" id="cp-menu-edit-undo">
+            Undo<span class="cp-dropdown__shortcut">Ctrl+Z</span>
+          </div>
+          <div class="cp-dropdown__item cp-dropdown__item--disabled" id="cp-menu-edit-redo">
+            Redo<span class="cp-dropdown__shortcut">Ctrl+Y</span>
+          </div>
+        </div>
+      </div>
+      <div class="cp-menu-item" id="cp-menu-view" data-menu="view">View
+        <div class="cp-dropdown" id="cp-dropdown-view">
+          <div class="cp-dropdown__item" id="cp-menu-view-toggle-edit" data-action="toggle-edit">
+            Toggle Edit/Preview<span class="cp-dropdown__shortcut">Ctrl+E</span>
+          </div>
+          <div class="cp-dropdown__separator"></div>
+          <div class="cp-dropdown__item" id="cp-menu-view-sidebar" data-action="toggle-sidebar">
+            Toggle Sidebar
+          </div>
+          <div class="cp-dropdown__item" id="cp-menu-view-statusbar" data-action="toggle-statusbar">
+            Toggle Status Bar
+          </div>
+          <div class="cp-dropdown__separator"></div>
+          <div class="cp-dropdown__item" id="cp-menu-view-questions" data-action="view-questions">
+            All Unanswered Questions
+          </div>
+        </div>
+      </div>
+      <div class="cp-menu-item" id="cp-menu-navigate" data-menu="navigate">Navigate
+        <div class="cp-dropdown" id="cp-dropdown-navigate">
+          <div class="cp-dropdown__item" id="cp-menu-nav-prev" data-action="prev-note">
+            Previous Note<span class="cp-dropdown__shortcut">Alt+↑</span>
+          </div>
+          <div class="cp-dropdown__item" id="cp-menu-nav-next" data-action="next-note">
+            Next Note<span class="cp-dropdown__shortcut">Alt+↓</span>
+          </div>
+        </div>
+      </div>
+      <div class="cp-menu-item" id="cp-menu-tools" data-menu="tools">Tools
+        <div class="cp-dropdown" id="cp-dropdown-tools">
+          <div class="cp-dropdown__item" id="cp-menu-tools-export" data-action="export">
+            Export All Data (JSON)...
+          </div>
+          <div class="cp-dropdown__item" id="cp-menu-tools-import" data-action="import">
+            Import Data (JSON)...
+          </div>
+        </div>
+      </div>
+      <div class="cp-menu-item" id="cp-menu-help" data-menu="help">Help
+        <div class="cp-dropdown" id="cp-dropdown-help">
+          <div class="cp-dropdown__item" id="cp-menu-help-about" data-action="about">
+            About ClassNotes Pro
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div id="cp-toolbar">
+      <button class="cp-toolbar-btn" id="cp-toolbar-new-class" title="New Class (Ctrl+Shift+N)" data-action="new-class">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-new-class"/></svg>
+        <span class="cp-toolbar-btn__label">New Class</span>
+      </button>
+      <button class="cp-toolbar-btn" id="cp-toolbar-new-note" title="New Note (Ctrl+N)" data-action="new-note">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-new-doc"/></svg>
+        <span class="cp-toolbar-btn__label">New Note</span>
+      </button>
+      <span class="cp-separator"></span>
+      <button class="cp-toolbar-btn" id="cp-toolbar-save" title="Save (Ctrl+S)" data-action="save">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-save"/></svg>
+        <span class="cp-toolbar-btn__label">Save</span>
+      </button>
+      <button class="cp-toolbar-btn" id="cp-toolbar-delete" title="Delete" data-action="delete">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-delete"/></svg>
+        <span class="cp-toolbar-btn__label">Delete</span>
+      </button>
+      <span class="cp-separator"></span>
+      <button class="cp-toolbar-btn" id="cp-toolbar-add-question" title="Add Question" data-action="add-question">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-question"/></svg>
+        <span class="cp-toolbar-btn__label">Add Question</span>
+      </button>
+      <span class="cp-separator"></span>
+      <button class="cp-toolbar-btn" id="cp-toolbar-print" title="Print" data-action="print">
+        <svg class="cp-toolbar-btn__icon"><use href="#icon-print"/></svg>
+        <span class="cp-toolbar-btn__label">Print</span>
+      </button>
+    </div>
+
+    <!-- Main Body (Sidebar + Content) -->
+    <div id="cp-body">
+
+      <!-- Sidebar -->
+      <div id="cp-sidebar">
+        <div id="cp-sidebar__header">
+          <svg><use href="#icon-repository"/></svg>
+          Repository
+        </div>
+        <div id="cp-sidebar__tree">
+          <!-- Tree view rendered by sidebar.js -->
+          <div class="cp-tree" id="cp-tree-root">
+            <div class="cp-tree__empty" id="cp-tree-empty">
+              No classes yet.<br>Click <strong>New Class</strong> to begin.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div id="cp-content">
+        <!-- Content Header -->
+        <div id="cp-content__header">
+          <span id="cp-content__title">Select a note to view</span>
+          <span id="cp-content__meta"></span>
+        </div>
+
+        <!-- Editor Controls (Edit/Preview toggle + Format selector) -->
+        <div id="cp-content__controls">
+          <span id="cp-content__controls-label">Mode:</span>
+          <div class="cp-segmented" id="cp-mode-toggle">
+            <button class="cp-btn cp-btn--active" id="cp-mode-edit" data-mode="edit">
+              <svg class="cp-btn__icon" style="width:14px;height:14px"><use href="#icon-edit"/></svg>
+              <span class="cp-btn__label">Edit</span>
+            </button>
+            <button class="cp-btn" id="cp-mode-preview" data-mode="preview">
+              <svg class="cp-btn__icon" style="width:14px;height:14px"><use href="#icon-preview"/></svg>
+              <span class="cp-btn__label">Preview</span>
+            </button>
+          </div>
+          <span class="cp-separator"></span>
+          <span id="cp-content__controls-label">Format:</span>
+          <select class="cp-select" id="cp-format-select">
+            <option value="markdown">Markdown</option>
+            <option value="latex">LaTeX</option>
+          </select>
+        </div>
+
+        <!-- Content Body -->
+        <div id="cp-content__body">
+          <!-- Empty State (shown when no note selected) -->
+          <div id="cp-content__empty">
+            <svg id="cp-content__empty-icon" style="width:48px;height:48px"><use href="#icon-document"/></svg>
+            <div id="cp-content__empty-title">No Note Selected</div>
+            <div id="cp-content__empty-text">
+              Select a note from the Repository panel,<br>
+              or click <strong>New Note</strong> to create one.
+            </div>
+          </div>
+
+          <!-- Editor (shown in edit mode) -->
+          <div id="cp-editor" style="display:none">
+            <div id="cp-editor__gutter"></div>
+            <textarea id="cp-editor__textarea" placeholder="Start writing your notes here..." spellcheck="false"></textarea>
+          </div>
+
+          <!-- Preview (shown in preview mode) -->
+          <div id="cp-preview">
+            <div class="cp-rendered" id="cp-preview__content"></div>
+          </div>
+
+          <!-- All Questions View (special view) -->
+          <div id="cp-questions-view"></div>
+        </div>
+
+        <!-- Questions Panel (at bottom of content area) -->
+        <div id="cp-questions-panel">
+          <div id="cp-questions__header">
+            <span id="cp-questions__header-title">📋 Study Questions</span>
+            <span id="cp-questions__header-count">0 questions</span>
+          </div>
+          <div id="cp-questions__list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div id="cp-statusbar">
+      <div class="cp-statusbar__panel cp-statusbar__panel--main" id="cp-statusbar-questions">
+        <svg class="cp-statusbar__panel-icon"><use href="#icon-clipboard"/></svg>
+        <span id="cp-statusbar-questions-text">0 questions unanswered</span>
+      </div>
+      <div class="cp-statusbar__panel" id="cp-statusbar-words" style="width:120px">
+        <span id="cp-statusbar-words-text">0 words</span>
+      </div>
+      <div class="cp-statusbar__panel" id="cp-statusbar-saved" style="width:160px">
+        <span id="cp-statusbar-saved-text">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Overlays -->
+  <div class="cp-dialog-overlay" id="cp-dialog-overlay">
+    <div class="cp-dialog" id="cp-dialog" role="dialog" aria-modal="true">
+      <div class="cp-dialog__titlebar">
+        <svg class="cp-dialog__titlebar-icon"><use href="#icon-app"/></svg>
+        <span class="cp-dialog__titlebar-text" id="cp-dialog__title">Dialog</span>
+        <button class="cp-dialog__close" id="cp-dialog__close" title="Close">✕</button>
+      </div>
+      <div class="cp-dialog__body" id="cp-dialog__body">
+        <!-- Dialog content injected by dialogs.js -->
+      </div>
+      <div class="cp-dialog__footer" id="cp-dialog__footer">
+        <button class="cp-btn" id="cp-dialog__ok">OK</button>
+        <button class="cp-btn" id="cp-dialog__cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="cp-context-menu" id="cp-context-menu">
+    <!-- Items injected dynamically -->
+  </div>
+
+  <!-- Toast Container -->
+  <div id="cp-toast-container"></div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="cp-file-import" accept=".json" style="display:none">
+
+  <!-- JavaScript Modules -->
+  <script src="js/store.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/toolbar.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/statusbar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

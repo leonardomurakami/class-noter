@@ -1,0 +1,386 @@
+/* ============================================================
+   ClassNotes Pro v3.1 — Application Layout
+   Title bar, menu bar, toolbar, sidebar, content area,
+   and status bar. Full-height app chrome.
+   ============================================================ */
+
+/* ----- App Shell ----- */
+#cp-app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  background: var(--xp-menu-bg);
+  overflow: hidden;
+}
+
+/* ----- Title Bar ----- */
+#cp-titlebar {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 4px;
+  background: linear-gradient(180deg,
+    #0058E6 0%,
+    #3A8CF4 8%,
+    #4C98F8 18%,
+    #3A8CF4 35%,
+    #0663E0 50%,
+    #0058E6 53%,
+    #0050D8 55%,
+    #0050D8 85%,
+    #1060E0 92%,
+    #3C8CF4 100%
+  );
+  user-select: none;
+  flex-shrink: 0;
+}
+
+#cp-titlebar__icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+#cp-titlebar__text {
+  flex: 1;
+  font-size: var(--xp-font-size-title);
+  font-weight: bold;
+  color: var(--xp-titlebar-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cp-titlebar__controls {
+  display: flex;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.cp-titlebar-btn {
+  width: 21px;
+  height: 21px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: default;
+}
+
+.cp-titlebar-btn--minimize {
+  background: linear-gradient(180deg, #3E87E4 0%, #2260BC 50%, #1A4DA0 100%);
+}
+
+.cp-titlebar-btn--maximize {
+  background: linear-gradient(180deg, #3E87E4 0%, #2260BC 50%, #1A4DA0 100%);
+}
+
+.cp-titlebar-btn--close {
+  background: linear-gradient(180deg, #E48E6C 0%, #C5432B 50%, #A02410 100%);
+}
+
+.cp-titlebar-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* ----- Menu Bar ----- */
+#cp-menubar {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 2px;
+  background: var(--xp-menu-bg);
+  border-bottom: 1px solid var(--xp-menu-border);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.cp-menu-item {
+  padding: 2px 8px;
+  font-size: var(--xp-font-size);
+  color: var(--xp-btn-text);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.cp-menu-item:hover {
+  background: var(--xp-menu-hover);
+  border: 1px solid #7F9DB9;
+  padding: 1px 7px;
+}
+
+.cp-menu-item.cp-menu-item--active {
+  background: var(--xp-menu-hover);
+  border: 1px solid #7F9DB9;
+  padding: 1px 7px;
+}
+
+/* ----- Dropdown Menu ----- */
+.cp-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background: #FFFFFF;
+  border: 1px solid var(--xp-btn-dark-shadow);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  padding: 2px 0;
+}
+
+.cp-dropdown.cp-dropdown--open {
+  display: block;
+}
+
+.cp-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 24px 4px 28px;
+  font-size: var(--xp-font-size);
+  color: #000000;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cp-dropdown__item:hover {
+  background: var(--xp-sidebar-selected);
+  color: var(--xp-sidebar-selected-text);
+}
+
+.cp-dropdown__item--disabled {
+  color: var(--xp-btn-disabled-text);
+  pointer-events: none;
+}
+
+.cp-dropdown__shortcut {
+  margin-left: 24px;
+  color: var(--xp-btn-disabled-text);
+  font-size: var(--xp-font-size-sm);
+}
+
+.cp-dropdown__item:hover .cp-dropdown__shortcut {
+  color: #D0D8E8;
+}
+
+.cp-dropdown__separator {
+  height: 1px;
+  margin: 3px 2px;
+  background: var(--xp-btn-shadow);
+}
+
+/* ----- Toolbar ----- */
+#cp-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  min-height: 38px;
+  background: var(--xp-toolbar-bg);
+  border-bottom: 1px solid var(--xp-toolbar-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 1px;
+}
+
+/* ----- Main Body (Sidebar + Content) ----- */
+#cp-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--xp-btn-highlight);
+}
+
+/* ----- Sidebar ----- */
+#cp-sidebar {
+  width: 220px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  background: var(--xp-sidebar-bg);
+  border-right: 2px solid;
+  border-right-color: var(--xp-toolbar-border);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+#cp-sidebar__header {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #3A7AD9 0%, #2461B9 100%);
+  color: var(--xp-sidebar-header-text);
+  font-size: var(--xp-font-size-header);
+  font-weight: bold;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+#cp-sidebar__header svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+#cp-sidebar__tree {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+}
+
+/* Resize handle */
+#cp-sidebar__resize {
+  width: 4px;
+  cursor: ew-resize;
+  background: transparent;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+/* ----- Content Area ----- */
+#cp-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--xp-content-bg);
+  border: 2px solid;
+  border-color: var(--xp-content-inset-dark) var(--xp-content-inset-light) var(--xp-content-inset-light) var(--xp-content-inset-dark);
+  margin: 2px;
+}
+
+#cp-content__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EBF0F9 100%);
+  border-bottom: 1px solid var(--xp-content-border);
+  flex-shrink: 0;
+  min-height: 36px;
+}
+
+#cp-content__title {
+  font-size: var(--xp-font-size-header);
+  font-weight: bold;
+  color: #003C74;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cp-content__meta {
+  font-size: var(--xp-font-size-sm);
+  color: #808080;
+  font-style: italic;
+}
+
+/* Editor controls bar (Edit/Preview toggle + Format) */
+#cp-content__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: #F5F3EB;
+  border-bottom: 1px solid var(--xp-toolbar-border);
+  flex-shrink: 0;
+}
+
+#cp-content__controls-label {
+  font-size: var(--xp-font-size-sm);
+  color: #666666;
+  margin-right: 4px;
+}
+
+/* Main editor / preview area */
+#cp-content__body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Empty state */
+#cp-content__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #808080;
+  text-align: center;
+  padding: 40px;
+}
+
+#cp-content__empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+#cp-content__empty-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #666666;
+}
+
+#cp-content__empty-text {
+  font-size: var(--xp-font-size);
+  line-height: 1.6;
+}
+
+/* ----- Status Bar ----- */
+#cp-statusbar {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 2px;
+  background: var(--xp-statusbar-bg);
+  border-top: 1px solid var(--xp-btn-highlight);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.cp-statusbar__panel {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 8px;
+  font-size: var(--xp-font-size-sm);
+  color: var(--xp-statusbar-text);
+  border: 1px solid;
+  border-color: var(--xp-btn-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-shadow);
+  background: var(--xp-statusbar-bg);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cp-statusbar__panel--main {
+  flex: 1;
+}
+
+.cp-statusbar__panel + .cp-statusbar__panel {
+  margin-left: 2px;
+}
+
+.cp-statusbar__panel-icon {
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}

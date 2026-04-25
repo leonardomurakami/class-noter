@@ -1,0 +1,310 @@
+/* ============================================================
+   ClassNotes Pro v3.1 — Windows XP Luna Theme
+   Design tokens, button styles, chrome, and component base
+   styles authentically reproducing the mid-2000s corporate
+   desktop application aesthetic.
+   ============================================================ */
+
+/* ----- Color Palette (XP Luna Blue + Silver) ----- */
+:root {
+  /* Title bar gradient */
+  --xp-titlebar-start: #0054E3;
+  --xp-titlebar-end: #3C8CF4;
+  --xp-titlebar-inactive-start: #7A96DF;
+  --xp-titlebar-inactive-end: #A6CAF0;
+  --xp-titlebar-text: #FFFFFF;
+
+  /* Menu & toolbar */
+  --xp-menu-bg: #ECE9D8;
+  --xp-menu-hover: #C1D2EE;
+  --xp-menu-border: #ACA899;
+  --xp-toolbar-bg: #ECE9D8;
+  --xp-toolbar-border: #C5C1B5;
+  --xp-toolbar-separator: #ACA899;
+
+  /* Buttons */
+  --xp-btn-face: #ECE9D8;
+  --xp-btn-highlight: #FFFFFF;
+  --xp-btn-shadow: #ACA899;
+  --xp-btn-dark-shadow: #716F64;
+  --xp-btn-text: #000000;
+  --xp-btn-disabled-text: #ACA899;
+
+  /* Content area */
+  --xp-content-bg: #FFFFFF;
+  --xp-content-border: #7F9DB9;
+  --xp-content-inset-light: #FFFFFF;
+  --xp-content-inset-dark: #808080;
+
+  /* Sidebar */
+  --xp-sidebar-bg: #EBF0F9;
+  --xp-sidebar-header-bg: #003C74;
+  --xp-sidebar-header-text: #FFFFFF;
+  --xp-sidebar-border: #7F9DB9;
+  --xp-sidebar-hover: #C1D2EE;
+  --xp-sidebar-selected: #316AC5;
+  --xp-sidebar-selected-text: #FFFFFF;
+
+  /* Status bar */
+  --xp-statusbar-bg: #ECE9D8;
+  --xp-statusbar-border: #ACA899;
+  --xp-statusbar-text: #000000;
+
+  /* Dialogs */
+  --xp-dialog-bg: #ECE9D8;
+  --xp-dialog-border: #0054E3;
+
+  /* Scrollbar */
+  --xp-scrollbar-track: #E4E1D4;
+  --xp-scrollbar-thumb: #C5C1B5;
+  --xp-scrollbar-thumb-hover: #ACA899;
+
+  /* General */
+  --xp-link-color: #0066CC;
+  --xp-error-color: #CC0000;
+  --xp-success-color: #008000;
+  --xp-warning-color: #CC6600;
+  --xp-info-color: #0066CC;
+
+  /* Tree view */
+  --xp-tree-line: #ACA899;
+  --xp-tree-icon-folder: #E8C94A;
+  --xp-tree-icon-doc: #7F9DB9;
+
+  /* Typography */
+  --xp-font-family: Tahoma, "Segoe UI", Geneva, sans-serif;
+  --xp-font-mono: "Lucida Console", "Courier New", Courier, monospace;
+  --xp-font-size: 11px;
+  --xp-font-size-sm: 10px;
+  --xp-font-size-title: 12px;
+  --xp-font-size-header: 13px;
+
+  /* Spacing */
+  --xp-spacing-xs: 2px;
+  --xp-spacing-sm: 4px;
+  --xp-spacing-md: 6px;
+  --xp-spacing-lg: 8px;
+  --xp-spacing-xl: 12px;
+}
+
+/* ----- XP-Style Scrollbars ----- */
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--xp-scrollbar-track);
+  border-left: 1px solid var(--xp-btn-shadow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--xp-scrollbar-thumb);
+  border: 1px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  min-height: 30px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--xp-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-button {
+  width: 17px;
+  height: 17px;
+  background: var(--xp-btn-face);
+  border: 1px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--xp-btn-face);
+}
+
+/* ----- XP Beveled Button Base ----- */
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xp-spacing-sm);
+  padding: 2px 8px;
+  height: 24px;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size);
+  color: var(--xp-btn-text);
+  background: var(--xp-btn-face);
+  border: 1px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.cp-btn:hover {
+  border-color: var(--xp-btn-highlight) var(--xp-btn-shadow) var(--xp-btn-shadow) var(--xp-btn-highlight);
+  background: #F0EDE1;
+}
+
+.cp-btn:active,
+.cp-btn.cp-btn--active {
+  border-color: var(--xp-btn-dark-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-dark-shadow);
+  padding: 3px 7px 1px 9px;
+  background: #D8D4C8;
+}
+
+.cp-btn:disabled,
+.cp-btn.cp-btn--disabled {
+  color: var(--xp-btn-disabled-text);
+  cursor: default;
+  pointer-events: none;
+}
+
+.cp-btn:disabled .cp-btn__icon,
+.cp-btn.cp-btn--disabled .cp-btn__icon {
+  opacity: 0.4;
+}
+
+.cp-btn__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cp-btn__label {
+  flex-shrink: 0;
+}
+
+/* ----- Toolbar Button (icon above text variant) ----- */
+.cp-toolbar-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 6px;
+  height: auto;
+  min-width: 40px;
+  font-size: var(--xp-font-size-sm);
+  color: var(--xp-btn-text);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cp-toolbar-btn:hover {
+  background: #F0EDE1;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-shadow) var(--xp-btn-shadow) var(--xp-btn-highlight);
+}
+
+.cp-toolbar-btn:active,
+.cp-toolbar-btn.cp-btn--active {
+  background: #D8D4C8;
+  border-color: var(--xp-btn-dark-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-dark-shadow);
+}
+
+.cp-toolbar-btn:disabled,
+.cp-toolbar-btn.cp-btn--disabled {
+  color: var(--xp-btn-disabled-text);
+  cursor: default;
+  pointer-events: none;
+}
+
+.cp-toolbar-btn__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cp-toolbar-btn__label {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ----- Segmented Button Group (for Edit/Preview toggle) ----- */
+.cp-segmented {
+  display: inline-flex;
+  border: 1px solid var(--xp-btn-dark-shadow);
+}
+
+.cp-segmented .cp-btn {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--xp-btn-shadow);
+}
+
+.cp-segmented .cp-btn:last-child {
+  border-right: none;
+}
+
+.cp-segmented .cp-btn.cp-btn--active {
+  background: #D8D4C8;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+  padding: 2px 8px;
+}
+
+/* ----- Select / Dropdown ----- */
+.cp-select {
+  padding: 2px 4px;
+  height: 22px;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size);
+  color: #000000;
+  background: #FFFFFF;
+  border: 1px solid;
+  border-color: var(--xp-btn-dark-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-dark-shadow);
+  cursor: pointer;
+}
+
+.cp-select:focus {
+  outline: 1px dotted #000000;
+}
+
+/* ----- Input Field ----- */
+.cp-input {
+  padding: 2px 4px;
+  height: 22px;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size);
+  color: #000000;
+  background: #FFFFFF;
+  border: 2px solid;
+  border-color: var(--xp-content-inset-dark) var(--xp-content-inset-light) var(--xp-content-inset-light) var(--xp-content-inset-dark);
+}
+
+.cp-input:focus {
+  outline: none;
+  border-color: var(--xp-sidebar-selected);
+}
+
+/* ----- Inset Border (content panels) ----- */
+.cp-inset {
+  border: 2px solid;
+  border-color: var(--xp-content-inset-dark) var(--xp-content-inset-light) var(--xp-content-inset-light) var(--xp-content-inset-dark);
+}
+
+/* ----- Outset Border (raised panels) ----- */
+.cp-outset {
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+}
+
+/* ----- Separator ----- */
+.cp-separator {
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  margin: 0 4px;
+  border-left: 1px solid var(--xp-btn-shadow);
+  border-right: 1px solid var(--xp-btn-highlight);
+}
+
+.cp-separator--horizontal {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 2px 0;
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid var(--xp-btn-shadow);
+  border-bottom: 1px solid var(--xp-btn-highlight);
+}

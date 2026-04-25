@@ -1,0 +1,384 @@
+/* ============================================================
+   ClassNotes Pro v3.1 — Editor & Preview Styles
+   Textarea with line numbers, rendered view container,
+   and question panel.
+   ============================================================ */
+
+/* ----- Editor Container ----- */
+#cp-editor {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ----- Line Numbers Gutter ----- */
+#cp-editor__gutter {
+  width: 44px;
+  padding: 6px 4px 6px 0;
+  background: #F5F3EB;
+  border-right: 1px solid var(--xp-toolbar-border);
+  overflow: hidden;
+  text-align: right;
+  font-family: var(--xp-font-mono);
+  font-size: var(--xp-font-size);
+  line-height: 1.5;
+  color: #ACA899;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cp-editor__line-num {
+  display: block;
+  padding-right: 6px;
+  height: 16.5px; /* Match textarea line-height */
+}
+
+/* ----- Textarea ----- */
+#cp-editor__textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 6px 10px;
+  font-family: var(--xp-font-mono);
+  font-size: var(--xp-font-size);
+  line-height: 1.5;
+  color: #000000;
+  background: #FFFFFF;
+  border: none;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+}
+
+#cp-editor__textarea::placeholder {
+  color: #ACA899;
+  font-style: italic;
+}
+
+/* ----- Preview Container ----- */
+#cp-preview {
+  width: 100%;
+  height: 100%;
+  padding: 12px 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #FFFFFF;
+  display: none;
+}
+
+#cp-preview.cp-preview--active {
+  display: block;
+}
+
+/* ----- Rendered Markdown Styles ----- */
+.cp-rendered h1 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #003C74;
+  margin: 16px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #7F9DB9;
+}
+
+.cp-rendered h1:first-child {
+  margin-top: 0;
+}
+
+.cp-rendered h2 {
+  font-size: 16px;
+  font-weight: bold;
+  color: #003C74;
+  margin: 14px 0 6px 0;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #C5C1B5;
+}
+
+.cp-rendered h3 {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+  margin: 12px 0 4px 0;
+}
+
+.cp-rendered h4, .cp-rendered h5, .cp-rendered h6 {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333333;
+  margin: 10px 0 4px 0;
+}
+
+.cp-rendered p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 6px 0;
+  color: #000000;
+}
+
+.cp-rendered ul, .cp-rendered ol {
+  margin: 6px 0;
+  padding-left: 24px;
+}
+
+.cp-rendered ul {
+  list-style: disc;
+}
+
+.cp-rendered ol {
+  list-style: decimal;
+}
+
+.cp-rendered li {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 2px 0;
+}
+
+.cp-rendered li > ul,
+.cp-rendered li > ol {
+  margin: 2px 0;
+}
+
+.cp-rendered strong, .cp-rendered b {
+  font-weight: bold;
+}
+
+.cp-rendered em, .cp-rendered i {
+  font-style: italic;
+}
+
+.cp-rendered code {
+  font-family: var(--xp-font-mono);
+  font-size: 11px;
+  background: #F0EDE1;
+  border: 1px solid #D4D0C8;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.cp-rendered pre {
+  margin: 8px 0;
+  padding: 10px;
+  background: #F8F7F2;
+  border: 1px solid #D4D0C8;
+  overflow-x: auto;
+  font-family: var(--xp-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cp-rendered pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.cp-rendered blockquote {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-left: 3px solid #7F9DB9;
+  background: #F0F4FA;
+  color: #333333;
+  font-style: italic;
+}
+
+.cp-rendered table {
+  margin: 8px 0;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.cp-rendered th {
+  padding: 4px 8px;
+  background: #ECE9D8;
+  border: 1px solid #ACA899;
+  font-weight: bold;
+  text-align: left;
+  font-size: 11px;
+}
+
+.cp-rendered td {
+  padding: 4px 8px;
+  border: 1px solid #D4D0C8;
+  font-size: 11px;
+}
+
+.cp-rendered tr:nth-child(even) td {
+  background: #FAFAF7;
+}
+
+.cp-rendered hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid #D4D0C8;
+}
+
+.cp-rendered a {
+  color: var(--xp-link-color);
+  text-decoration: underline;
+}
+
+.cp-rendered a:hover {
+  color: #0044AA;
+}
+
+.cp-rendered img {
+  max-width: 100%;
+  border: 1px solid #D4D0C8;
+  margin: 6px 0;
+}
+
+/* ----- LaTeX Rendered Styles ----- */
+.cp-rendered .katex-display {
+  margin: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.cp-rendered .katex {
+  font-size: 1.1em;
+}
+
+/* LaTeX structural elements */
+.cp-rendered .latex-section {
+  font-size: 18px;
+  font-weight: bold;
+  color: #003C74;
+  margin: 16px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #7F9DB9;
+}
+
+.cp-rendered .latex-subsection {
+  font-size: 15px;
+  font-weight: bold;
+  color: #003C74;
+  margin: 12px 0 6px 0;
+}
+
+.cp-rendered .latex-subsubsection {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333333;
+  margin: 10px 0 4px 0;
+}
+
+/* ----- Render Error ----- */
+.cp-render-error {
+  margin: 12px;
+  padding: 10px;
+  background: #FFF0F0;
+  border: 1px solid #CC0000;
+  color: #CC0000;
+  font-family: var(--xp-font-mono);
+  font-size: var(--xp-font-size);
+  white-space: pre-wrap;
+}
+
+/* ----- Questions Panel (below editor/preview) ----- */
+#cp-questions-panel {
+  border-top: 2px solid var(--xp-toolbar-border);
+  background: #F9F8F4;
+  max-height: 40%;
+  overflow-y: auto;
+  display: none;
+}
+
+#cp-questions-panel.cp-questions--visible {
+  display: block;
+}
+
+#cp-questions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: linear-gradient(180deg, #ECE9D8 0%, #DCD9CE 100%);
+  border-bottom: 1px solid var(--xp-btn-shadow);
+  cursor: pointer;
+  user-select: none;
+}
+
+#cp-questions__header-title {
+  font-size: var(--xp-font-size);
+  font-weight: bold;
+  color: #003C74;
+}
+
+#cp-questions__header-count {
+  font-size: var(--xp-font-size-sm);
+  color: #808080;
+}
+
+#cp-questions__list {
+  padding: 4px 0;
+}
+
+.cp-question {
+  padding: 6px 10px;
+  border-bottom: 1px solid #E8E5DA;
+}
+
+.cp-question:last-child {
+  border-bottom: none;
+}
+
+.cp-question__text {
+  font-size: var(--xp-font-size);
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.cp-question__status {
+  flex-shrink: 0;
+  font-size: var(--xp-font-size-sm);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.cp-question__status--unanswered {
+  background: #FFF3E0;
+  border: 1px solid #DDAA44;
+  color: #886600;
+}
+
+.cp-question__status--answered {
+  background: #E8F5E9;
+  border: 1px solid #66AA66;
+  color: #006600;
+}
+
+.cp-question__answer {
+  margin-top: 4px;
+}
+
+.cp-question__answer-textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 4px 6px;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size);
+  line-height: 1.4;
+  border: 2px solid;
+  border-color: var(--xp-content-inset-dark) var(--xp-content-inset-light) var(--xp-content-inset-light) var(--xp-content-inset-dark);
+  background: #FFFFFF;
+  resize: vertical;
+}
+
+.cp-question__answer-textarea:focus {
+  outline: none;
+  border-color: var(--xp-sidebar-selected);
+}
+
+.cp-question__actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
